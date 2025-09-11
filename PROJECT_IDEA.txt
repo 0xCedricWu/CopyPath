@@ -1,0 +1,3 @@
+Project: HabitDash
+A simple CLI + JSON-backed habit tracker for personal use.
+Features: add/list/done/stats, later optional TUI.
