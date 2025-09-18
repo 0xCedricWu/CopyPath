@@ -1,5 +1,6 @@
 import argparse
 from .store import load_db, save_db
+from .utils import utcnow_iso
 from datetime import datetime
 
 def cmd_add(args):
@@ -8,7 +9,7 @@ def cmd_add(args):
     if any(h['name']==name for h in db['habits']):
         print('habit exists')
         return
-    db['habits'].append({'name': name, 'created_at': datetime.utcnow().isoformat()})
+    db['habits'].append({'name': name, 'created_at': utcnow_iso()})
     save_db(db)
     print('added', name)
 
